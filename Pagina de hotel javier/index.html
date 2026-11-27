@@ -1,0 +1,1241 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Paraíso | Reservaciones</title>
+
+<style>
+:root {
+    --azul: #123c45;
+    --azul-claro: #eaf2f4;
+    --dorado: #d7a85c;
+    --blanco: #ffffff;
+    --gris: #f4f6f7;
+    --texto: #263238;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: var(--gris);
+    color: var(--texto);
+}
+
+header {
+    background: var(--azul);
+    color: white;
+    padding: 18px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--dorado);
+}
+
+button, .boton {
+    background: var(--dorado);
+    color: #142f36;
+    border: none;
+    border-radius: 5px;
+    padding: 12px 18px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+button:hover, .boton:hover {
+    background: #edc47e;
+}
+
+button:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #ccd3d6;
+    border-radius: 5px;
+    margin-top: 7px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+section {
+    padding: 60px 7%;
+}
+
+.titulo {
+    text-align: center;
+    margin-bottom: 35px;
+}
+
+.titulo h2 {
+    color: var(--azul);
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.hero {
+    min-height: 460px;
+    background:
+    linear-gradient(#0007, #0007),
+    url("https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1600")
+    center/cover;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    color: white;
+    padding: 30px;
+}
+
+.hero h1 {
+    font-size: clamp(35px, 5vw, 60px);
+    margin-bottom: 20px;
+}
+
+.hero p {
+    font-size: 19px;
+    margin-bottom: 25px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px #0001;
+}
+
+.card img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.precio {
+    font-size: 21px;
+    font-weight: bold;
+    color: #a8782e;
+    margin: 15px 0;
+}
+
+.card-info button {
+    width: 100%;
+}
+
+.servicios {
+    background: var(--azul-claro);
+}
+
+.servicio {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+.icono {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.servicio h3 {
+    color: var(--azul);
+    margin-bottom: 10px;
+}
+
+.reservas {
+    background: var(--azul);
+    color: white;
+}
+
+.reservas .titulo h2 {
+    color: white;
+}
+
+.formulario {
+    max-width: 900px;
+    margin: auto;
+    background: white;
+    color: var(--texto);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+.campos {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.campo {
+    margin-bottom: 18px;
+}
+
+.resumen {
+    background: var(--azul-claro);
+    padding: 20px;
+    border-radius: 8px;
+    margin: 15px 0;
+}
+
+.resumen p {
+    margin: 8px 0;
+}
+
+.mensaje {
+    padding: 15px;
+    border-radius: 6px;
+    margin-top: 15px;
+    background: #e5f5e9;
+    color: #176534;
+    display: none;
+}
+
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background: var(--azul);
+    color: white;
+}
+
+.admin {
+    background: #e9eef0;
+}
+
+.admin-panel {
+    background: white;
+    border-radius: 10px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.admin-panel h3 {
+    color: var(--azul);
+    margin-bottom: 15px;
+}
+
+.estado {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: #e4f4e8;
+    color: #176534;
+    font-size: 12px;
+}
+
+.estado.cancelada {
+    background: #fce8e8;
+    color: #a12626;
+}
+
+.contacto {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.contacto div {
+    background: white;
+    padding: 25px;
+    border-radius: 8px;
+}
+
+.contacto h3 {
+    color: var(--azul);
+    margin-bottom: 12px;
+}
+
+.mapa {
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 10px;
+}
+
+footer {
+    background: #0b2930;
+    color: white;
+    text-align: center;
+    padding: 30px;
+}
+
+footer p {
+    margin-top: 10px;
+}
+
+.oculto {
+    display: none !important;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+    }
+
+    .campos {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 45px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENCABEZADO -->
+
+<header>
+    <div class="logo">HOTEL PARAÍSO</div>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="#habitaciones">Habitaciones</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#reservas">Reservaciones</a>
+        <a href="#contacto">Contacto</a>
+        <a href="#admin">Administración</a>
+    </nav>
+
+    <button onclick="abrirUsuarios()">Mi cuenta</button>
+</header>
+
+<!-- INICIO -->
+
+<div class="hero" id="inicio">
+    <div>
+        <h1>Bienvenido a Hotel Paraíso</h1>
+        <p>Tu descanso, nuestra prioridad.</p>
+        <a href="#reservas" class="boton">Reservar ahora</a>
+    </div>
+</div>
+
+<!-- HABITACIONES -->
+
+<section id="habitaciones">
+    <div class="titulo">
+        <h2>Nuestras habitaciones</h2>
+        <p>Encuentra el espacio ideal para tu estancia.</p>
+    </div>
+
+    <div class="grid" id="listaHabitaciones"></div>
+</section>
+
+<!-- SERVICIOS -->
+
+<section class="servicios" id="servicios">
+    <div class="titulo">
+        <h2>Servicios adicionales</h2>
+        <p>Disfruta de todas nuestras instalaciones.</p>
+    </div>
+
+    <div class="grid" id="listaServicios"></div>
+</section>
+
+<!-- RESERVACIONES -->
+
+<section class="reservas" id="reservas">
+    <div class="titulo">
+        <h2>Realiza tu reservación</h2>
+        <p>Selecciona tu habitación y las fechas de tu estancia.</p>
+    </div>
+
+    <form class="formulario" id="formReserva">
+
+        <div class="campos">
+
+            <div class="campo">
+                <label for="nombre">Nombre completo</label>
+                <input id="nombre" required>
+            </div>
+
+            <div class="campo">
+                <label for="correo">Correo electrónico</label>
+                <input type="email" id="correo" required>
+            </div>
+
+            <div class="campo">
+                <label for="entrada">Fecha de entrada</label>
+                <input type="date" id="entrada" required>
+            </div>
+
+            <div class="campo">
+                <label for="salida">Fecha de salida</label>
+                <input type="date" id="salida" required>
+            </div>
+
+            <div class="campo">
+                <label for="habitacion">Tipo de habitación</label>
+                <select id="habitacion" required>
+                    <option value="">Seleccionar habitación</option>
+                </select>
+            </div>
+
+            <div class="campo">
+                <label for="huespedes">Número de huéspedes</label>
+                <select id="huespedes">
+                    <option value="1">1 huésped</option>
+                    <option value="2">2 huéspedes</option>
+                    <option value="3">3 huéspedes</option>
+                    <option value="4">4 huéspedes</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="campo">
+            <label>Servicios adicionales</label>
+            <div id="serviciosReserva"></div>
+        </div>
+
+        <div class="resumen">
+            <h3>Resumen de reservación</h3>
+            <p id="resumenFechas">Selecciona tus fechas.</p>
+            <p id="resumenHabitacion">Habitación: pendiente</p>
+            <p id="resumenServicios">Servicios: $0 MXN</p>
+            <h3 id="resumenTotal">Total estimado: $0 MXN</h3>
+        </div>
+
+        <button type="submit">Continuar al pago</button>
+
+        <div class="mensaje" id="mensajeReserva"></div>
+
+    </form>
+</section>
+
+<!-- USUARIOS -->
+
+<section id="usuarios" class="oculto">
+    <div class="titulo">
+        <h2>Mi cuenta</h2>
+        <p>Regístrate o inicia sesión para consultar tus reservaciones.</p>
+    </div>
+
+    <div class="formulario">
+        <form id="formUsuario">
+
+            <div class="campo">
+                <label for="usuarioNombre">Nombre</label>
+                <input id="usuarioNombre" required>
+            </div>
+
+            <div class="campo">
+                <label for="usuarioCorreo">Correo electrónico</label>
+                <input type="email" id="usuarioCorreo" required>
+            </div>
+
+            <div class="campo">
+                <label for="usuarioPassword">Contraseña de demostración</label>
+                <input type="password" id="usuarioPassword" required minlength="4">
+            </div>
+
+            <button type="submit">Crear cuenta / Iniciar sesión</button>
+
+        </form>
+
+        <div class="mensaje" id="mensajeUsuario"></div>
+
+        <div id="cuentaActiva" class="oculto">
+            <h3 id="nombreCuenta"></h3>
+            <button onclick="cerrarSesion()">Cerrar sesión</button>
+        </div>
+
+        <div id="reservasUsuario"></div>
+    </div>
+</section>
+
+<!-- PAGOS -->
+
+<section id="pagos" class="oculto">
+    <div class="titulo">
+        <h2>Pago de reservación</h2>
+        <p>Revisa los datos antes de confirmar tu solicitud.</p>
+    </div>
+
+    <div class="formulario">
+        <h3>Resumen de pago</h3>
+
+        <div class="resumen" id="resumenPago"></div>
+
+        <form id="formPago">
+
+            <div class="campo">
+                <label for="metodoPago">Método de pago</label>
+                <select id="metodoPago">
+                    <option value="Tarjeta de demostración">Tarjeta de demostración</option>
+                    <option value="PayPal de demostración">PayPal de demostración</option>
+                </select>
+            </div>
+
+            <button type="submit">Confirmar pago de demostración</button>
+            <button type="button" onclick="cancelarPago()">Cancelar</button>
+
+        </form>
+
+        <div class="mensaje" id="mensajePago"></div>
+    </div>
+</section>
+
+<!-- MIS RESERVACIONES -->
+
+<section id="misReservas" class="oculto">
+    <div class="titulo">
+        <h2>Mis reservaciones</h2>
+    </div>
+
+    <div id="listaMisReservas"></div>
+</section>
+
+<!-- ADMINISTRACION -->
+
+<section class="admin" id="admin">
+    <div class="titulo">
+        <h2>Panel de administración</h2>
+        <p>Consulta y administra las reservaciones registradas en este navegador.</p>
+    </div>
+
+    <div class="admin-panel">
+        <h3>Resumen del hotel</h3>
+        <div class="grid">
+            <div class="servicio">
+                <h3>Reservaciones</h3>
+                <p id="totalReservas">0</p>
+            </div>
+
+            <div class="servicio">
+                <h3>Activas</h3>
+                <p id="reservasActivas">0</p>
+            </div>
+
+            <div class="servicio">
+                <h3>Ingresos simulados</h3>
+                <p id="ingresos">$0 MXN</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <h3>Administrar reservaciones</h3>
+
+        <div class="tabla-contenedor">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Cliente</th>
+                        <th>Habitación</th>
+                        <th>Entrada</th>
+                        <th>Salida</th>
+                        <th>Total</th>
+                        <th>Estado</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaReservas"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin-panel">
+        <h3>Información de usuarios</h3>
+        <div id="listaUsuarios"></div>
+    </div>
+</section>
+
+<!-- CONTACTO Y MAPA -->
+
+<section id="contacto">
+    <div class="titulo">
+        <h2>Contáctanos</h2>
+        <p>Estamos para atenderte.</p>
+    </div>
+
+    <div class="contacto">
+        <div>
+            <h3>Ubicación</h3>
+            <p>Río Bravo, Tamaulipas, México.</p>
+        </div>
+
+        <div>
+            <h3>Teléfono</h3>
+            <p>899 123 4567</p>
+        </div>
+
+        <div>
+            <h3>Correo</h3>
+            <p>reservaciones@hotelparaiso.com</p>
+        </div>
+    </div>
+
+    <br>
+
+    <iframe
+        class="mapa"
+        src="https://maps.google.com/maps?q=Rio%20Bravo%20Tamaulipas%20Mexico&output=embed"
+        loading="lazy"
+        title="Ubicación del hotel">
+    </iframe>
+</section>
+
+<footer>
+    <h2>HOTEL PARAÍSO</h2>
+    <p>Tu descanso, nuestra prioridad.</p>
+    <p>© 2026 Hotel Paraíso</p>
+</footer>
+
+<script>
+
+// ======================================
+// 1. DATOS DEL HOTEL
+// ======================================
+
+const habitaciones = [
+    {
+        id: 1,
+        nombre: "Estándar",
+        precio: 850,
+        capacidad: 2,
+        imagen: "https://images.unsplash.com/photo-1611892440504-42a792e24d32?w=800",
+        descripcion: "Habitación cómoda con cama matrimonial y baño privado."
+    },
+    {
+        id: 2,
+        nombre: "Deluxe",
+        precio: 1350,
+        capacidad: 3,
+        imagen: "https://images.unsplash.com/photo-1590490360182-c33d57733427?w=800",
+        descripcion: "Habitación amplia con cama king size y vista panorámica."
+    },
+    {
+        id: 3,
+        nombre: "Suite Presidencial",
+        precio: 2200,
+        capacidad: 4,
+        imagen: "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?w=800",
+        descripcion: "Suite exclusiva con sala y servicios especiales."
+    }
+];
+
+const servicios = [
+    { id: 1, nombre: "Desayuno", precio: 180 },
+    { id: 2, nombre: "Spa", precio: 450 },
+    { id: 3, nombre: "Tour", precio: 600 },
+    { id: 4, nombre: "Restaurante", precio: 300 }
+];
+
+let reservas = JSON.parse(
+    localStorage.getItem("hotelReservas") || "[]"
+);
+
+let usuarios = JSON.parse(
+    localStorage.getItem("hotelUsuarios") || "[]"
+);
+
+let usuarioActual = JSON.parse(
+    localStorage.getItem("hotelUsuarioActual") || "null"
+);
+
+let reservaPendiente = null;
+
+// ======================================
+// 2. UTILIDADES
+// ======================================
+
+function guardarDatos() {
+    localStorage.setItem("hotelReservas", JSON.stringify(reservas));
+    localStorage.setItem("hotelUsuarios", JSON.stringify(usuarios));
+    localStorage.setItem("hotelUsuarioActual", JSON.stringify(usuarioActual));
+}
+
+function dinero(cantidad) {
+    return cantidad.toLocaleString("es-MX", {
+        style: "currency",
+        currency: "MXN"
+    });
+}
+
+function escapar(texto) {
+    return String(texto).replace(/[&<>"']/g, function(letra) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#39;"
+        }[letra];
+    });
+}
+
+function mostrarMensaje(id, texto) {
+    const elemento = document.getElementById(id);
+    elemento.textContent = texto;
+    elemento.style.display = "block";
+}
+
+function ocultarSeccion(id) {
+    document.getElementById(id).classList.add("oculto");
+}
+
+function mostrarSeccion(id) {
+    document.getElementById(id).classList.remove("oculto");
+    document.getElementById(id).scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function fechaLocal(fecha) {
+    const partes = fecha.split("-");
+    return new Date(
+        Number(partes[0]),
+        Number(partes[1]) - 1,
+        Number(partes[2])
+    );
+}
+
+function diasEntre(inicio, fin) {
+    return Math.round(
+        (fechaLocal(fin) - fechaLocal(inicio)) / 86400000
+    );
+}
+
+function fechaDeHoy() {
+    const hoy = new Date();
+    const ajuste = new Date(
+        hoy.getTime() - hoy.getTimezoneOffset() * 60000
+    );
+    return ajuste.toISOString().split("T")[0];
+}
+
+// ======================================
+// 3. MOSTRAR HABITACIONES
+// ======================================
+
+function mostrarHabitaciones() {
+    const lista = document.getElementById("listaHabitaciones");
+    const selector = document.getElementById("habitacion");
+
+    habitaciones.forEach(h => {
+        lista.innerHTML += `
+            <div class="card">
+                <img src="${h.imagen}" alt="${h.nombre}">
+                <div class="card-info">
+                    <h3>${h.nombre}</h3>
+                    <p>${h.descripcion}</p>
+                    <p>Capacidad: ${h.capacidad} huéspedes</p>
+                    <div class="precio">${dinero(h.precio)} / noche</div>
+                    <button onclick="seleccionarHabitacion(${h.id})">
+                        Reservar habitación
+                    </button>
+                </div>
+            </div>
+        `;
+
+        selector.innerHTML += `
+            <option value="${h.id}">
+                ${h.nombre} - ${dinero(h.precio)} por noche
+            </option>
+        `;
+    });
+}
+
+function seleccionarHabitacion(id) {
+    document.getElementById("habitacion").value = id;
+    actualizarResumen();
+    mostrarSeccion("reservas");
+}
+
+// ======================================
+// 4. MOSTRAR SERVICIOS
+// ======================================
+
+function mostrarServicios() {
+    const lista = document.getElementById("listaServicios");
+    const selector = document.getElementById("serviciosReserva");
+
+    servicios.forEach(s => {
+        lista.innerHTML += `
+            <div class="servicio">
+                <div class="icono">✦</div>
+                <h3>${s.nombre}</h3>
+                <p>${dinero(s.precio)} por estancia</p>
+            </div>
+        `;
+
+        selector.innerHTML += `
+            <label style="margin:12px 0;">
+                <input
+                    type="checkbox"
+                    class="servicioCheck"
+                    value="${s.id}"
+                    style="width:auto;"
+                >
+                ${s.nombre} - ${dinero(s.precio)}
+            </label>
+        `;
+    });
+
+    document.querySelectorAll(".servicioCheck").forEach(c => {
+        c.addEventListener("change", actualizarResumen);
+    });
+}
+
+// ======================================
+// 5. CALCULAR RESERVACION
+// ======================================
+
+function obtenerSeleccion() {
+    const id = Number(document.getElementById("habitacion").value);
+    return habitaciones.find(h => h.id === id);
+}
+
+function obtenerServicios() {
+    const ids = [...document.querySelectorAll(".servicioCheck:checked")]
+        .map(c => Number(c.value));
+
+    return servicios.filter(s => ids.includes(s.id));
+}
+
+function calcularTotal() {
+    const habitacion = obtenerSeleccion();
+    const entrada = document.getElementById("entrada").value;
+    const salida = document.getElementById("salida").value;
+
+    if (!habitacion || !entrada || !salida || salida <= entrada) {
+        return {
+            noches: 0,
+            total: 0,
+            servicios: 0
+        };
+    }
+
+    const noches = diasEntre(entrada, salida);
+    const totalServicios = obtenerServicios()
+        .reduce((s, servicio) => s + servicio.precio, 0);
+
+    return {
+        noches,
+        servicios: totalServicios,
+        total: noches * habitacion.precio + totalServicios
+    };
+}
+
+function actualizarResumen() {
+    const habitacion = obtenerSeleccion();
+    const entrada = document.getElementById("entrada").value;
+    const salida = document.getElementById("salida").value;
+    const calculo = calcularTotal();
+
+    document.getElementById("resumenFechas").textContent =
+        calculo.noches > 0
+        ? `${entrada} a ${salida} - ${calculo.noches} noches`
+        : "Selecciona fechas válidas.";
+
+    document.getElementById("resumenHabitacion").textContent =
+        habitacion
+        ? `Habitación: ${habitacion.nombre}`
+        : "Habitación: pendiente";
+
+    document.getElementById("resumenServicios").textContent =
+        `Servicios: ${dinero(calculo.servicios)}`;
+
+    document.getElementById("resumenTotal").textContent =
+        `Total estimado: ${dinero(calculo.total)}`;
+}
+
+document.getElementById("entrada").min = fechaDeHoy();
+document.getElementById("salida").min = fechaDeHoy();
+
+document.getElementById("entrada").addEventListener("change", function() {
+    const salida = document.getElementById("salida");
+    salida.min = this.value;
+
+    if (salida.value && salida.value <= this.value) {
+        salida.value = "";
+    }
+
+    actualizarResumen();
+});
+
+document.getElementById("salida").addEventListener("change", actualizarResumen);
+document.getElementById("habitacion").addEventListener("change", actualizarResumen);
+
+// ======================================
+// 6. REGISTRAR RESERVACION
+// ======================================
+
+document.getElementById("formReserva").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const entrada = document.getElementById("entrada").value;
+    const salida = document.getElementById("salida").value;
+    const habitacion = obtenerSeleccion();
+    const huespedes = Number(document.getElementById("huespedes").value);
+    const calculo = calcularTotal();
+
+    if (!habitacion || !entrada || !salida || salida <= entrada) {
+        alert("Selecciona una habitación y fechas válidas.");
+        return;
+    }
+
+    if (entrada < fechaDeHoy()) {
+        alert("La fecha de entrada no puede ser anterior a hoy.");
+        return;
+    }
+
+    if (huespedes > habitacion.capacidad) {
+        alert("La habitación seleccionada no tiene capacidad para tantos huéspedes.");
+        return;
+    }
+
+    if (calculo.noches < 1) {
+        alert("La reservación debe ser de al menos una noche.");
+        return;
+    }
+
+    // Verificar disponibilidad en las reservaciones pagadas
+    const ocupada = reservas.some(r =>
+        r.habitacionId === habitacion.id &&
+        r.estado !== "Cancelada" &&
+        entrada < r.salida &&
+        salida > r.entrada
+    );
+
+    if (ocupada) {
+        alert("Esta habitación ya tiene una reservación para esas fechas.");
+        return;
+    }
+
+    reservaPendiente = {
+        id: Date.now(),
+        nombre,
+        correo,
+        entrada,
+        salida,
+        habitacionId: habitacion.id,
+        habitacion: habitacion.nombre,
+        huespedes,
+        servicios: obtenerServicios().map(s => s.nombre),
+        noches: calculo.noches,
+        total: calculo.total,
+        estado: "Pendiente de pago",
+        fecha: new Date().toLocaleDateString("es-MX")
+    };
+
+    document.getElementById("resumenPago").innerHTML = `
+        <p><b>Cliente:</b> ${escapar(nombre)}</p>
+        <p><b>Habitación:</b> ${escapar(habitacion.nombre)}</p>
+        <p><b>Entrada:</b> ${entrada}</p>
+        <p><b>Salida:</b> ${salida}</p>
+        <p><b>Noches:</b> ${calculo.noches}</p>
+        <p><b>Servicios:</b> ${dinero(calculo.servicios)}</p>
+        <h3>Total: ${dinero(calculo.total)}</h3>
+    `;
+
+    document.getElementById("mensajeReserva").style.display = "none";
+
+    mostrarSeccion("pagos");
+});
+
+// ======================================
+// 7. PROCESAMIENTO DE PAGO SIMULADO
+// ======================================
+
+document.getElementById("formPago").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    if (!reservaPendiente) {
+        alert("No existe una reservación pendiente.");
+        return;
+    }
+
+    const metodo = document.getElementById("metodoPago").value;
+
+    reservaPendiente.estado = "Confirmada";
+    reservaPendiente.metodoPago = metodo;
+
+    reservas.push(reservaPendiente);
+
+    guardarDatos();
+
+    const reserva = reservaPendiente;
+    reservaPendiente = null;
+
+    actualizarAdministracion();
+    actualizarReservasUsuario();
+
+    mostrarMensaje(
+        "mensajePago",
+        "Pago de demostración confirmado. Reservación registrada."
+    );
+
+    // Confirmación simulada por correo
+    alert(
+        "¡Reservación confirmada!\n\n" +
+        "Cliente: " + reserva.nombre + "\n" +
+        "Habitación: " + reserva.habitacion + "\n" +
+        "Total: " + dinero(reserva.total) + "\n\n" +
+        "Se ha generado una confirmación de demostración para " +
+        reserva.correo + "."
+    );
+
+    document.getElementById("formReserva").reset();
+    document.querySelectorAll(".servicioCheck").forEach(c => c.checked = false);
+
+    actualizarResumen();
+
+    mostrarSeccion("misReservas");
+});
+
+function cancelarPago() {
+    reservaPendiente = null;
+    mostrarSeccion("reservas");
+}
+
+// ======================================
+// 8. USUARIOS
+// ======================================
+
+function abrirUsuarios() {
+    mostrarSeccion("usuarios");
+    actualizarCuenta();
+}
+
+document.getElementById("formUsuario").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("usuarioNombre").value.trim();
+    const correo = document.getElementById("usuarioCorreo").value.trim();
+    const password = document.getElementById("usuarioPassword").value;
+
+    if (password.length < 4) {
+        alert("La contraseña debe tener al menos 4 caracteres.");
+        return;
+    }
+
+    let usuario = usuarios.find(u => u.correo === correo);
+
+    if (usuario) {
+        if (usuario.password !== password) {
+            alert("La contraseña no es correcta.");
+            return;
+        }
+    } else {
+        usuario = { nombre, correo, password };
+        usuarios.push(usuario);
+    }
+
+    usuarioActual = {
+        nombre: usuario.nombre,
+        correo: usuario.correo
+    };
+
+    guardarDatos();
+    actualizarCuenta();
+    actualizarReservasUsuario();
+    actualizarAdministracion();
+
+    mostrarMensaje("mensajeUsuario", "Sesión iniciada correctamente.");
+});
+
+function actualizarCuenta() {
+    const activa = document.getElementById("cuentaActiva");
+
+    if (usuarioActual) {
+        activa.classList.remove("oculto");
+        document.getElementById("nombreCuenta").textContent =
+            "Bienvenido, " + usuarioActual.nombre;
+    } else {
+        activa.classList.add("oculto");
+    }
+}
+
+function cerrarSesion() {
+    usuarioActual = null;
+    guardarDatos();
+    actualizarCuenta();
+    document.getElementById("reservasUsuario").innerHTML = "";
+}
+
+function actualizarReservasUsuario() {
+    const contenedor = document.getElementById("reservasUsuario");
+
+    if (!usuarioActual) {
+        contenedor.innerHTML = "";
+        return;
+    }
+
+    const propias = reservas.filter(r => r.correo === usuarioActual.correo);
+
+    contenedor.innerHTML = "<h3>Mis reservaciones</h3>";
+
+    if (propias.length === 0) {
+        contenedor.innerHTML += "<p>No tienes reservaciones registradas.</p>";
+        return;
+    }
+
+    propias.forEach(r => {
+        contenedor.innerHTML += `
+            <div class="resumen">
+                <h3>${escapar(r.habitacion)}</h3>
+                <p>${r.entrada} a ${r.salida}</p>
+                <p>Total: ${dinero(r.total)}</p>
+                <p>Estado: ${escapar(r.estado)}</p>
+            </div>
+        `;
+    });
+}
+
+// ======================================
+// 9. ADMINISTRACION
+// ======================================
+
+function actualizarAdministracion() {
+    const activas = reservas.filter(r => r.estado === "Confirmada");
+
+    const ingresos = activas.reduce((s, r) => s + r.total, 0);
+
+    document.getElementById("totalReservas").textContent = reservas.length;
+    document.getElementById("reservasActivas").textContent = activas.length;
+    document.getElementById("ingresos").textContent = dinero(ingresos);
+
+    const tabla = document.getElementById("tablaReservas");
+    tabla.innerHTML = "";
+
+    reservas.forEach(r => {
+        const fila = document.createElement("tr");
+
+        const datos = [
+            r.nombre,
+            r.habitacion,
+            r.entrada,
+            r.salida,
+            dinero(r.total),
+            r.estado
+        ];
+
+        datos.forEach(dato => {
+            const celda = document.createElement("td");
+            celda.textContent = dato;
+            fila.appendChild(celda);
+        });
+
+        const acciones = document.createElement("td");
+
+        if (r.estado !== "Cancelada") {
+            const boton = document.createElement("button");
+            boton.textContent = "Cancelar";
+            boton.onclick = () => cancelarReserva(r.id);
+            acciones.appendChild(boton);
+        } else {
+            acciones.textContent = "Sin acciones";
+        }
+
+        fila.appendChild(acciones);
+        tabla.appendChild(fila);
+    });
+
+    const listaUsuarios = document.getElementById("listaUsuarios");
+
+    listaUsuarios.innerHTML = usuarios.length
+        ? usuarios.map(u =>
+            `<p>${escapar(u.nombre)} — ${escapar(u.correo)}</p>`
+          ).join("")
+        : "<p>No hay usuarios registrados.</p>";
+}
+
+function cancelarReserva(id) {
+    const reserva = reservas.find(r => r.id === id);
+
+    if (!reserva) return;
+
+    if (!confirm("¿Deseas cancelar esta reservación?")) return;
+
+    reserva.estado = "Cancelada";
+
+    guardarDatos();
+    actualizarAdministracion();
+    actualizarReservasUsuario();
+}
+
+// ======================================
+// 10. INICIO
+// ======================================
+
+mostrarHabitaciones();
+mostrarServicios();
+actualizarResumen();
+actualizarAdministracion();
+actualizarCuenta();
+actualizarReservasUsuario();
+
+</script>
+
+</body>
+</html>
